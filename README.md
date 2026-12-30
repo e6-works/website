@@ -1,6 +1,6 @@
 # e6 website
 
-An Astro Starlight site, built and hosted by Netlify. Netlify deploys each push to `main`.
+The site at https://e6.works. An Astro Starlight site, built and hosted by Netlify. Netlify deploys each push to `main`.
 
 ## Run it
 
@@ -35,3 +35,4 @@ Change `projectsGithub` and `projectsDocs` in `src/data/site.json`. Every projec
 2. Under Forms, enable form detection and add an email notification.
 3. In the GitHub organization, create an OAuth app with the callback URL `https://api.netlify.com/auth/done`.
 4. In Netlify, add GitHub as an OAuth provider with that app's client ID and secret. `/admin` signs in through it.
+5. Under Domain management, add `e6.works` and set up Netlify DNS. The domain is registered at Squarespace, which points to the Netlify nameservers with DNSSEC off. Netlify issues and renews the certificate.
