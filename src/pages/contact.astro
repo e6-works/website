@@ -1,0 +1,22 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import pages from '../data/pages.json';
+
+const { contact } = pages;
+---
+
+<StarlightPage frontmatter={{ title: contact.title, description: contact.intro, template: 'splash' }}>
+  <p>{contact.intro}</p>
+  {/* Netlify finds this form at build time and handles submissions. */}
+  <div class="e6-contact not-content">
+  <form class="e6-form" name="contact" method="post" action="/thanks/" data-netlify="true" netlify-honeypot="company-url">
+    <input type="hidden" name="form-name" value="contact" />
+    <p hidden><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off" /></label></p>
+    <label>Name <input type="text" name="name" autocomplete="name" required /></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+    <label>Message <textarea name="message" rows="8" required></textarea></label>
+    <button type="submit">Send message</button>
+  </form>
+  <img class="e6-art" src="/assets/table.jpg" alt="" width="626" height="417" loading="lazy" />
+  </div>
+</StarlightPage>

@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import pages from '../data/pages.json';
+import site from '../data/site.json';
+
+const { openSource } = pages;
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(entries.map(async (e) => ({ ...e.data, Body: (await render(e)).Content })));
+const groups = [...new Set(projects.map((p) => p.group))];
+---
+
+<StarlightPage frontmatter={{ title: openSource.title, description: openSource.intro, template: 'splash' }}>
+  <p>{openSource.intro}</p>
+  {groups.map((group) => (
+    <h2>{group}</h2>
+    <ul class="e6-projects">
+      {projects.filter((p) => p.group === group).map(({ title, repo, Body }) => (
+        <li>
+          <h3>{title}</h3>
+          <Body />
+          <p>
+            <a href={`${site.projectsDocs}/${repo}/`} aria-label={`${title} documentation`}>Documentation</a>
+            <a href={`${site.projectsGithub}/${repo}`} aria-label={`${title} source`}>Source</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  ))}
+</StarlightPage>

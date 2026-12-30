@@ -1,0 +1,84 @@
+backend:
+  name: github
+  repo: e6-works/website
+  branch: main
+
+media_folder: "public/assets"
+public_folder: "/assets"
+
+collections:
+  - name: "sections"
+    label: "Home sections"
+    folder: "src/content/sections"
+    create: true
+    slug: "{{order}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Order", name: "order", widget: "number", value_type: "int" }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Link", name: "link", widget: "string", required: false }
+      - { label: "Link text", name: "linkText", widget: "string", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Pages"
+    folder: "src/content/docs"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string" }
+      - { label: "Layout", name: "template", widget: "hidden", default: "splash" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "projects"
+    label: "Open source projects"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{fields.repo}}"
+    fields:
+      - { label: "Name", name: "title", widget: "string" }
+      - { label: "Repository", name: "repo", widget: "string" }
+      - { label: "Group", name: "group", widget: "select", options: ["Language and compilation", "Application building blocks", "Data"] }
+      - { label: "Order", name: "order", widget: "number", value_type: "int" }
+      - { label: "Summary", name: "body", widget: "markdown" }
+
+  - name: "settings"
+    label: "Settings"
+    files:
+      - name: "site"
+        label: "Site settings"
+        file: "src/data/site.json"
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "Legal name", name: "legalName", widget: "string" }
+          - { label: "Description", name: "description", widget: "string" }
+          - { label: "e6 GitHub address", name: "github", widget: "string" }
+          - { label: "Address of the project repositories", name: "projectsGithub", widget: "string" }
+          - { label: "Address of the project documentation", name: "projectsDocs", widget: "string" }
+      - name: "pages"
+        label: "Home, open source, and contact text"
+        file: "src/data/pages.json"
+        fields:
+          - label: "Home"
+            name: "home"
+            widget: "object"
+            fields:
+              - { label: "Headline", name: "title", widget: "string" }
+              - { label: "Introduction", name: "tagline", widget: "text", required: false }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "First button", name: "primaryText", widget: "string" }
+              - { label: "Second button", name: "secondaryText", widget: "string" }
+              - { label: "Second button link", name: "secondaryLink", widget: "string" }
+          - label: "Open source"
+            name: "openSource"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Introduction", name: "intro", widget: "text" }
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Introduction", name: "intro", widget: "text" }

@@ -1,0 +1,9 @@
+---
+import site from '../data/site.json';
+import logo from '../assets/e6.svg';
+---
+
+<footer class="e6-footer">
+  <span class="e6-sign"><img src={logo.src} alt="" height="24" /> &copy; {new Date().getFullYear()} {site.legalName}</span>
+  <span><a href="/contact/">Contact</a> <a href={site.github}>GitHub</a></span>
+</footer>

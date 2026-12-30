@@ -1,0 +1,24 @@
+---
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const links = [
+  ['What we build', '/what-we-build/'],
+  ['How we build', '/how-we-build/'],
+  ['Keeping pace with AI', '/keeping-pace/'],
+  ['Open source', '/open-source/'],
+  ['Contact', '/contact/'],
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<div class="e6-header">
+  <SiteTitle />
+  <nav aria-label="Main">
+    {links.map(([label, href]) => (
+      <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+  <div class="e6-tools"><SocialIcons /><ThemeSelect /></div>
+</div>

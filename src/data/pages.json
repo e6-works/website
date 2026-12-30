@@ -1,0 +1,18 @@
+{
+  "home": {
+    "title": "Mission-critical platforms that move at the speed of AI",
+    "tagline": "",
+    "image": "/assets/together.jpg",
+    "primaryText": "Talk to us",
+    "secondaryText": "What we build",
+    "secondaryLink": "/what-we-build/"
+  },
+  "openSource": {
+    "title": "Open source",
+    "intro": "These are some of the open source foundation components that we have built."
+  },
+  "contact": {
+    "title": "Talk to us",
+    "intro": "Tell us what you are building, or what keeps breaking. One of us will write back."
+  }
+}

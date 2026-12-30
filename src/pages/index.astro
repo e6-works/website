@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import pages from '../data/pages.json';
+import site from '../data/site.json';
+import logo from '../assets/e6.svg';
+
+const { home } = pages;
+const entries = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+const sections = await Promise.all(entries.map(async (e) => ({ ...e.data, Body: (await render(e)).Content })));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: home.title,
+    description: site.description,
+    template: 'splash',
+    hero: {
+      title: `<img class="e6-brand" src="${logo.src}" alt="" />${home.title}`,
+      tagline: home.tagline || undefined,
+      image: { html: `<img src="${home.image}" alt="" />` },
+      actions: [
+        { text: home.primaryText, link: '/contact/', variant: 'primary' },
+        { text: home.secondaryText, link: home.secondaryLink, variant: 'minimal' },
+      ],
+    },
+  }}
+>
+  <div class="e6-rows">
+    {sections.map(({ title, image, link, linkText, Body }) => (
+      <section>
+        <img src={image} alt="" width="600" height="400" loading="lazy" />
+        <div>
+          <h2>{title}</h2>
+          <Body />
+          {link && <p><a href={link}>{linkText ?? title}</a></p>}
+        </div>
+      </section>
+    ))}
+  </div>
+</StarlightPage>
