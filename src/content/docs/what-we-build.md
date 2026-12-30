@@ -14,7 +14,7 @@ Patient consent for clinical trials that run across many countries, languages, a
 
 ## Financial services
 
-Student lending, from application to servicing, taken from an empty repository to one of the largest lenders in its field. Payment and credit platforms.
+Student lending, from application to servicing, taken from an empty repository to one of the largest lenders in its field. Payment and credit platforms. Digital asset trading, where security and accuracy come before everything else.
 
 ## Insurance
 
